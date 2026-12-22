@@ -1,0 +1,134 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password_hash": "scrypt:60dc66326b14588c5254ed6743ca787f:66870b01508bd62c9c0b8f588aafe775d4c46b6691ff4f057eea68194231f54f7902309d599badda2dcaaa44ef408531ae60481a3267c52d74e18818f448ed1b",
+      "nama_lengkap": "Ust. Ahmad Fauzan",
+      "role": "admin",
+      "no_wa": "6281234567801",
+      "created_at": "2026-12-22T13:09:52.042Z"
+    },
+    {
+      "id": 2,
+      "username": "petugas",
+      "password_hash": "scrypt:926da51ada776749d36a3db8e6767827:4b3f827ef60ffa8875c20d668e67b050af552af8917a9cad1a974dd1cd5970d549c9a355d331b1672a74e109cca74c9a8b37a07fdfc44c7b73fb04fc5b056856",
+      "nama_lengkap": "Hendra Kurniawan",
+      "role": "petugas",
+      "no_wa": "6281234567802",
+      "created_at": "2026-12-22T13:09:52.042Z"
+    },
+    {
+      "id": 3,
+      "username": "kepsek",
+      "password_hash": "scrypt:6f1bc814ad767cda9f0031b3185e3f98:60057255b5ead9d3705de892b80b35eec306a660cec06118683c615556dcb28e67f2ba972e0bcd592d9e91abf8c7b8816a715c331b493e4f232bc7792b985cd4",
+      "nama_lengkap": "KH. Dr. M. Hidayatullah",
+      "role": "kepsek",
+      "no_wa": "6281234567803",
+      "created_at": "2026-12-22T13:09:52.042Z"
+    },
+    {
+      "id": 4,
+      "username": "ortu",
+      "password_hash": "scrypt:e97550d01f4019fb8fc5c3aaca4d714c:50509ec58fe4a4c0f920785f6dc640fa3758739ea036c80f8aa94a79b822383b932368e46b3de3b0599dbbcd51d2909446421700f337b2e1c8158ffbaf921865",
+      "nama_lengkap": "Bpk. Budi Santoso",
+      "role": "ortu",
+      "no_wa": "6281234567804",
+      "created_at": "2026-12-22T13:09:52.042Z"
+    }
+  ],
+  "lokasi_rak": [
+    {
+      "id": 1,
+      "kode_rak": "Rak A1",
+      "keterangan": "Makanan kering & snack ringan",
+      "created_at": "2026-12-22T13:09:52.042Z"
+    },
+    {
+      "id": 2,
+      "kode_rak": "Rak A2",
+      "keterangan": "Makanan kering & kebutuhan dapur santri",
+      "created_at": "2026-12-22T13:09:52.042Z"
+    },
+    {
+      "id": 3,
+      "kode_rak": "Rak B1",
+      "keterangan": "Pakaian & seragam asrama putra",
+      "created_at": "2026-12-22T13:09:52.042Z"
+    },
+    {
+      "id": 4,
+      "kode_rak": "Rak B2",
+      "keterangan": "Pakaian & perlengkapan asrama putri",
+      "created_at": "2026-12-22T13:09:52.042Z"
+    },
+    {
+      "id": 5,
+      "kode_rak": "Rak C1",
+      "keterangan": "Buku, Al-Qur'an & kitab pelajaran",
+      "created_at": "2026-12-22T13:09:52.042Z"
+    },
+    {
+      "id": 6,
+      "kode_rak": "Lemari Khusus",
+      "keterangan": "Uang titipan & barang berharga / verifikasi ketat",
+      "created_at": "2026-12-22T13:09:52.042Z"
+    },
+    {
+      "id": 7,
+      "kode_rak": "Rak Karantina",
+      "keterangan": "Paket ditahan sementara menunggu konfirmasi wali",
+      "created_at": "2026-12-22T13:09:52.042Z"
+    }
+  ],
+  "santri": [
+    {
+      "id": 1,
+      "nis": "UA-2026-001",
+      "nama_lengkap": "Aisyah Putri Ramadhani",
+      "kamar_asrama": "Asrama Putri 2",
+      "nama_wali": "Bpk. Budi Santoso",
+      "no_wa_wali": "6281234567804",
+      "wali_user_id": 4,
+      "created_at": "2026-12-22T13:09:52.042Z"
+    },
+    {
+      "id": 2,
+      "nis": "UA-2026-002",
+      "nama_lengkap": "Muhammad Rizky Pratama",
+      "kamar_asrama": "Asrama Putra 1",
+      "nama_wali": "Ibu Siti Aminah",
+      "no_wa_wali": "6281298765401",
+      "wali_user_id": null,
+      "created_at": "2026-12-22T13:09:52.042Z"
+    }
+  ],
+  "paket_logistik": [
+    {
+      "id": 1,
+      "kode_paket": "PKT-2026-0001",
+      "santri_id": 1,
+      "petugas_terima_id": 2,
+      "ekspedisi": "JNE",
+      "no_resi": "JNE8829103847",
+      "nama_pengirim": "Ibu Dewi (Wali Aisyah)",
+      "jenis_barang": "makanan_kering",
+      "lokasi_rak": "Rak A1",
+      "status_paket": "siap_diambil",
+      "catatan_pemeriksaan": "Isi biskuit, kurma, dan susu kotak kemasan rapat. Aman sesuai aturan.",
+      "tanda_tangan_penerima": null,
+      "nama_penerima": null,
+      "tanggal_tiba": "2026-12-21T11:09:52.353Z",
+      "tanggal_diambil": null,
+      "created_at": "2026-12-21T11:09:52.353Z"
+    }
+  ],
+  "log_aktivitas_paket": [],
+  "sequences": {
+    "users": 5,
+    "santri": 3,
+    "lokasi_rak": 8,
+    "paket_logistik": 2,
+    "log_aktivitas_paket": 1
+  }
+}

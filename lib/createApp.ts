@@ -10,10 +10,8 @@ import {
   type UserRow,
 } from './neonAdapter.ts';
 
-const IS_PROD = process.env.NODE_ENV === 'production';
-const ALLOW_DEMO_LOGIN =
-  process.env.ALLOW_DEMO_LOGIN === 'true' ||
-  (!IS_PROD && process.env.ALLOW_DEMO_LOGIN !== 'false');
+const ALLOW_DEMO_LOGIN = process.env.ALLOW_DEMO_LOGIN !== 'false';
+const DEMO_DEFAULT_PASSWORD = process.env.DEMO_USER_PASSWORD?.trim() || 'demo1234';
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const TOKEN_SECRET =
   process.env.SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
@@ -169,7 +167,9 @@ function getEnvPasswordForRole(role: Role): string {
     kepsek: process.env.KEPSEK_PASSWORD,
     ortu: process.env.ORTU_PASSWORD,
   };
-  return (roleMap[role] || process.env.DEMO_USER_PASSWORD || '').trim();
+  const explicit = (roleMap[role] || process.env.DEMO_USER_PASSWORD || '').trim();
+  if (explicit) return explicit;
+  return ALLOW_DEMO_LOGIN ? DEMO_DEFAULT_PASSWORD : '';
 }
 
 function verifyPassword(plain: string, storedHash: string, role?: Role): boolean {

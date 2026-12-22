@@ -43,14 +43,16 @@ export function LoginView({ onSuccess, theme, onToggleTheme }: LoginViewProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [demoLoadingRole, setDemoLoadingRole] = useState<Role | null>(null);
-  const [allowDemoLogin, setAllowDemoLogin] = useState(false);
+  const [allowDemoLogin, setAllowDemoLogin] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     fetch('/api/meta')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (data?.allowDemoLogin) setAllowDemoLogin(true);
+        if (typeof data?.allowDemoLogin === 'boolean') {
+          setAllowDemoLogin(data.allowDemoLogin);
+        }
       })
       .catch(() => {});
   }, []);
