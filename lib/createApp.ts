@@ -155,7 +155,30 @@ function hashPassword(plain: string): string {
   return `scrypt:${salt}:${derived}`;
 }
 
-function verifyPassword(plain: string, storedHash: string): boolean {
+function safeEquals(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, 'utf-8');
+  const bufB = Buffer.from(b, 'utf-8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function getEnvPasswordForRole(role: Role): string {
+  const roleMap: Record<Role, string | undefined> = {
+    admin: process.env.ADMIN_PASSWORD,
+    petugas: process.env.PETUGAS_PASSWORD,
+    kepsek: process.env.KEPSEK_PASSWORD,
+    ortu: process.env.ORTU_PASSWORD,
+  };
+  return (roleMap[role] || process.env.DEMO_USER_PASSWORD || '').trim();
+}
+
+function verifyPassword(plain: string, storedHash: string, role?: Role): boolean {
+  if (role) {
+    const envPass = getEnvPasswordForRole(role);
+    if (envPass) {
+      return safeEquals(plain, envPass);
+    }
+  }
   const parts = storedHash.split(':');
   if (parts.length !== 3 || parts[0] !== 'scrypt') return false;
   const [, salt, keyHex] = parts;
@@ -372,7 +395,7 @@ export function createApiApp() {
         ? await neonRepo.findUserByUsername(username)
         : getLocalStore().users.find((u) => u.username.toLowerCase() === username) ?? null;
 
-      if (!user || !verifyPassword(password, user.password_hash)) {
+      if (!user || !verifyPassword(password, user.password_hash, user.role)) {
         res.status(401).json({ error: 'Username atau kata sandi tidak sesuai.' });
         return;
       }
