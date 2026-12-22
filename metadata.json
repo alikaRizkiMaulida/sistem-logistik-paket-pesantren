@@ -1,0 +1,6 @@
+{
+  "name": "Logistik Ulul Albab",
+  "description": "Sistem Paket & Logistik Pesantren TPQ / Pesantren Ulul Albab (Yayasan Adrikma Ulul Albab, Cileungsi - Bogor) untuk pencatatan kiriman, verifikasi barang, pelacakan rak, tanda tangan serah terima digital, dan notifikasi WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
